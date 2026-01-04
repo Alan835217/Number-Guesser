@@ -1,0 +1,111 @@
+Number Guesser game 
+
+1. importing the module 
+
+	import random : this module helps us to generate a random number 
+
+2. Creating the class
+	
+	class NumberGuesser : A class is a blueprint, everything related to the game lives inside this class
+
+self means the current object
+
+3. Difficulty selection method 
+
+	def choose_difficulty(self):
+
+this method
+asks the user for difficulty
+assigns number of chnaces based on the choice
+
+while True:
+	choice = input("Enter difficulty").lower()
+loop runds until valid input is give
+.lower() allows Easy, easy, EASY
+
+if choice == "easy":
+	self.chances = 10
+easy level gives 10 chances
+self.chances is stored in the object so other methods can use it
+* same logic for medium and hard
+
+4. hint method
+
+	def give_hint(self):
+this method gives a hint after a few failed attempts
+
+if self.number % 2 == 0:
+% checks reaminder
+even numbers gives remainder 0
+this is a simple hint but very effective
+
+
+5. Main game logic (play method)
+
+	def play(self):
+this controls one full round of the game
+ranom number generation
+	self.number = random.randint(1,100)
+picks a secret number between 1 and 100
+
+chosse difficulty
+	self.choose_difficulty()
+calls another method inside the same class
+sets self.chances
+tracks attempts
+	attempts = 0
+used to decise when to give a hint
+guessing loop
+	while self.chances > 0:
+game continues until chnaces are finished
+input validation with try-except
+	try:
+		guess = int(input("Guess the number (1-100): "))
+	except ValueError:
+		print("Please enter numbers only. ")
+		continue
+prevents crash if users types text
+continue skips to the next loop iteration
+
+check the guess
+	if guess == self.number:
+correct guess
+
+wrong guess handling
+	elif guess > self.number:
+		print("High")
+	else:
+		print("low")
+guides the user
+
+reduces chances
+	self.chnaces -= 1
+	print("Chances left : ", self.chances)
+easy wrong guess reduces chnaces
+
+give hint after 3 attempts
+	if attempts == 3:
+		self.give_hint()
+calls the hint method
+
+6. Game over condition
+	print("Game over. The number was : ", self.number)
+runs when chances become zero
+
+7. replay method 
+	def replay(self):
+controls replay and keeps score across rounds
+
+while True:
+	self.play()
+starts a new round each time
+
+	choice = input("Do you want to play again).lower()
+exits when users types anything other than yes
+
+8. Starting then game 
+	game = NumberGuesser()
+	game.replay()
+creates an object from the class
+starts the game loop
+
